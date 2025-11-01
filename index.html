@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Boho Music Festival - Lucknow | Dec 11 & 12, 2025</title>
+    
+    <!-- Meta Tags for SEO & Sharing --><meta name="description" content="Join the Boho Music Festival in Janeshwar Park, Lucknow on Dec 11 & 12! Discover live music, EDM, headphone parties, food, games, and a vibrant community.">
+    <meta name="keywords" content="Boho Music Festival, Lucknow, Music Festival India, Janeshwar Park, Live Music, EDM, Community">
+    <meta property="og:title" content="Boho Music Festival - Lucknow | Dec 11 & 12, 2025">
+    <meta property="og:description" content="Discover your vibe at the Boho Music Festival. Two days of music, art, and community in the heart of Lucknow.">
+    <meta property="og:image" content="https://picsum.photos/1200/630?random=100">
+    <meta property="og:url" content="https://bohofest.example.com">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <!-- Tailwind CSS --><script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts --><link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700;800&family=Montserrat:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <!-- Swiper CSS for Carousel --><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+    <!-- Custom Styles --><style>
+        /* Base font */
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: radial-gradient(circle at top left, #2a003a 0%, #0d0d0d 60%, #000000 100%); /* Figma-style radial gradient */
+            background-attachment: fixed; /* Ensures gradient covers full scroll */
+            color: #e0e0e0; /* Light grey text */
+        }
+
+        /* Modern display font */
+        .font-display {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 800; /* Extra bold */
+        }
+
+        /* --- Scroll-reveal Animations --- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.9s cubic-bezier(0.19, 1, 0.22, 1), transform 0.9s cubic-bezier(0.19, 1, 0.22, 1);
+            transition-delay: var(--delay, 0s);
+        }
+        .reveal.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Respect user's motion preferences */
+        @media (prefers-reduced-motion: reduce) {
+            .reveal {
+                opacity: 1;
+                transform: translateY(0);
+                transition: none;
+            }
+            .hero-bg-video { display: none; } /* Hide video for reduced motion */
+            .hero-static-bg { display: block; } /* Show static image */
+        }
+
+        /* Hero Background Video */
+        .hero-bg-video {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            min-width: 100%;
+            min-height: 100%;
+            width: auto;
+            height: auto;
+            z-index: 0;
+            transform: translateX(-50%) translateY(-50%);
+            background-size: cover;
+            filter: brightness(0.3) grayscale(0.2); /* Darken and slightly desaturate */
+        }
+        .hero-static-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://picsum.photos/1920/1080?random=1'); /* Placeholder for static bg */
+            background-size: cover;
+            background-position: center;
+            filter: brightness(0.3) grayscale(0.2);
+            z-index: 0;
+            display: none; /* Hidden by default, shown for reduced motion */
+        }
+
+        /* Custom button style */
+        .btn {
+            @apply inline-block px-10 py-4 rounded-full text-lg font-semibold transition-all duration-300 ease-in-out;
+        }
+        .btn-primary {
+            @apply btn bg-fuchsia-600 text-white shadow-lg shadow-fuchsia-500/50 hover:bg-fuchsia-700 hover:shadow-xl hover:shadow-fuchsia-500/70 active:scale-95;
+        }
+        .btn-secondary {
+            @apply btn bg-transparent text-fuchsia-300 border border-fuchsia-300 hover:bg-fuchsia-600 hover:text-white active:scale-95;
+        }
+        .btn-ghost {
+            @apply btn bg-transparent text-white hover:bg-gray-700 border border-transparent;
+        }
+
+        /* Swiper custom pagination */
+        .swiper-pagination-bullet {
+            background: #fff !important; /* White for better contrast on dark bg */
+            opacity: 0.6;
+        }
+        .swiper-pagination-bullet-active {
+            opacity: 1;
+            background: #d946ef !important; /* Fuchsia for active bullet */
+        }
+
+        /* Custom hero text animations */
+        .animated-heading span {
+            display: inline-block;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: slideUp 0.8s forwards;
+        }
+        @keyframes slideUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .animated-heading.h1 span { animation-delay: calc(0.1s * var(--char-index)); }
+        .animated-heading.h2 span { animation-delay: calc(0.1s * var(--char-index) + 0.5s); }
+
+        /* Fancy underline (adapted for dark theme) */
+        .fancy-underline {
+            position: relative;
+            display: inline-block;
+        }
+        .fancy-underline::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -5px; /* Adjust distance from text */
+            width: 100%;
+            height: 3px; /* Thickness of the underline */
+            background-color: #d946ef; /* Fuchsia color */
+            transform: scaleX(0);
+            transform-origin: bottom right;
+            transition: transform 0.4s ease-out;
+        }
+        .fancy-underline:hover::after,
+        .fancy-underline.active::after {
+            transform: scaleX(1);
+            transform-origin: bottom left;
+        }
+
+        /* Main Stage Highlight */
+        .main-stage-highlight {
+            border: 3px solid #d946ef; /* Fuchsia border */
+            box-shadow: 0 0 20px rgba(217, 70, 239, 0.7); /* Glowing shadow */
+            position: relative;
+            overflow: hidden; /* Ensure image doesn't break border/shadow */
+        }
+        .main-stage-highlight::before {
+            content: "MAIN STAGE";
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background-color: #d946ef;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            z-index: 20;
+            animation: pulse-border 1.5s infinite ease-in-out;
+        }
+
+        @keyframes pulse-border {
+            0% { box-shadow: 0 0 10px rgba(217, 70, 239, 0.4); }
+            50% { box-shadow: 0 0 25px rgba(217, 70, 239, 0.9); }
+            100% { box-shadow: 0 0 10px rgba(217, 70, 239, 0.4); }
+        }
+
+        /* Custom Tailwind Animations (moved from style block to be self-contained) */
+        @keyframes bounce-subtle {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+        .animate-bounce-subtle {
+            animation: bounce-subtle 3s infinite ease-in-out;
+        }
+
+        @keyframes pulse-subtle {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+        .animate-pulse-subtle {
+            animation: pulse-subtle 2s infinite ease-in-out;
+        }
+
+        @keyframes spin-slow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .animate-spin-slow {
+            animation: spin-slow 10s linear infinite;
+        }
+
+        @keyframes jiggle-subtle {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(-2deg); }
+            75% { transform: rotate(2deg); }
+        }
+        .animate-jiggle-subtle {
+            animation: jiggle-subtle 4s infinite ease-in-out;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Header & Navigation --><header id="header" class="sticky top-0 z-50 w-full bg-black/90 backdrop-blur-sm transition-all duration-300">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex h-16 items-center justify-between">
+                <!-- Logo --><a href="#home" class="font-display text-2xl font-bold text-fuchsia-500 hover:text-fuchsia-400 transition-colors">
+                    BUZZ CLUB
+                </a>
+                
+                <!-- Desktop Navigation --><nav class="hidden md:flex md:space-x-8">
+                    <a href="#lineup" class="font-medium text-gray-200 hover:text-fuchsia-400 transition-colors fancy-underline">Artists</a>
+                    <a href="#experience" class="font-medium text-gray-200 hover:text-fuchsia-400 transition-colors fancy-underline">Experience</a>
+                    <a href="#venue" class="font-medium text-gray-200 hover:text-fuchsia-400 transition-colors fancy-underline">Venue</a>
+                    <a href="#community" class="font-medium text-gray-200 hover:text-fuchsia-400 transition-colors fancy-underline">Tickets</a>
+                    <a href="#" class="font-medium text-gray-200 hover:text-fuchsia-400 transition-colors fancy-underline">Contact</a>
+                </nav>
+
+                <!-- Mobile Menu Button --><div class="flex md:hidden">
+                    <button id="menu-button" type="button" class="inline-flex items-center justify-center rounded-md p-2 text-gray-300 hover:bg-gray-800 hover:text-fuchsia-400 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-fuchsia-500" aria-controls="mobile-menu" aria-expanded="false">
+                        <span class="sr-only">Open main menu</span>
+                        <!-- Hamburger icon --><svg id="icon-open" class="block h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-8 6h8" />
+                        </svg>
+                        <!-- Close icon --><svg id="icon-close" class="hidden h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu (Dropdown) --><div id="mobile-menu" class="hidden md:hidden bg-black shadow-lg">
+            <div class="space-y-1 px-2 pt-2 pb-3 sm:px-3">
+                <a href="#lineup" class="block rounded-md px-3 py-2 text-base font-medium text-gray-300 hover:bg-gray-800 hover:text-fuchsia-400">Artists</a>
+                <a href="#experience" class="block rounded-md px-3 py-2 text-base font-medium text-gray-300 hover:bg-gray-800 hover:text-fuchsia-400">Experience</a>
+                <a href="#venue" class="block rounded-md px-3 py-2 text-base font-medium text-gray-300 hover:bg-gray-800 hover:text-fuchsia-400">Venue</a>
+                <a href="#community" class="block rounded-md px-3 py-2 text-base font-medium text-gray-300 hover:bg-gray-800 hover:text-fuchsia-400">Tickets</a>
+                <a href="#" class="block rounded-md px-3 py-2 text-base font-medium text-gray-300 hover:bg-gray-800 hover:text-fuchsia-400">Contact</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content --><main>
+
+        <!-- Hero Section with Video Background --><section id="home" class="relative h-screen flex items-center justify-center text-center overflow-hidden">
+            <!-- Video Background (hidden for reduced motion) --><video autoplay muted loop playsinline class="hero-bg-video" aria-hidden="true">
+                <source src="https://assets.mixkit.co/videos/preview/mixkit-young-man-dancing-and-moving-with-the-rhythm-40899-large.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+            <!-- Static Image Background (for reduced motion or video failure) --><div class="hero-static-bg"></div>
+            
+            <div class="relative z-10 p-4">
+                <p class="text-xl sm:text-2xl text-fuchsia-400 mb-4 font-semibold tracking-wide reveal" style="--delay: 0s;">
+                    MAIN PARTY OF THIS AUTUMN
+                </p>
+                <h1 class="font-display text-7xl sm:text-8xl md:text-9xl text-white animated-heading h1 leading-tight reveal" style="--delay: 0.1s;">
+                    <!-- Splitting text for individual character animation --><span style="--char-index:0;">L</span><span style="--char-index:1;">I</span><span style="--char-index:2;">G</span><span style="--char-index:3;">H</span><span style="--char-index:4;">T</span> <span style="--char-index:5;">Y</span><span style="--char-index:6;">O</span><span style="--char-index:7;">U</span><span style="--char-index:8;">R</span>
+                </h1>
+                <h2 class="font-display text-6xl sm:text-7xl md:text-8xl text-fuchsia-400 animated-heading h2 leading-tight reveal" style="--delay: 0.2s;">
+                    <!-- Splitting text for individual character animation --><span style="--char-index:0;">N</span><span style="--char-index:1;">I</span><span style="--char-index:2;">G</span><span style="--char-index:3;">H</span><span style="--char-index:4;">T</span>
+                </h2>
+                
+                <div class="mt-8 reveal" style="--delay: 0.8s;">
+                    <p class="text-xl md:text-2xl font-semibold text-gray-300">
+                        11 & 12 DECEMBER, 2025
+                    </p>
+                    <p class="text-lg md:text-xl text-gray-400 mt-2">
+                        JANESHWAR PARK, LUCKNOW
+                    </p>
+                </div>
+
+                <div class="mt-12 space-y-4 sm:space-y-0 sm:space-x-6 reveal" style="--delay: 1s;">
+                    <a href="#lineup" class="btn-primary">View Artists</a>
+                    <a href="#community" class="btn-secondary">Get Tickets</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Marquee Ticker - Adapted for Buzz Club theme --><section class="bg-gradient-to-r from-purple-800 to-fuchsia-700 text-white py-4 shadow-inner">
+            <div class="marquee">
+                <div class="marquee-content font-display text-xl sm:text-2xl tracking-wider">
+                    <span class="mx-6">✨ EXCLUSIVE LINEUP</span>
+                    <span class="mx-6">🔥 LIVE EDM SETS</span>
+                    <span class="mx-6">🎧 SILENT DISCO ZONE</span>
+                    <span class="mx-6">🥂 VIP LOUNGES</span>
+                    <span class="mx-6">🌌 LASER SHOWS</span>
+                    <span class="mx-6">🎉 UNFORGETTABLE NIGHT</span>
+                    <!-- Repeat for seamless loop --><span class="mx-6">✨ EXCLUSIVE LINEUP</span>
+                    <span class="mx-6">🔥 LIVE EDM SETS</span>
+                    <span class="mx-6">🎧 SILENT DISCO ZONE</span>
+                    <span class="mx-6">🥂 VIP LOUNGES</span>
+                    <span class="mx-6">🌌 LASER SHOWS</span>
+                    <span class="mx-6">🎉 UNFORGETTABLE NIGHT</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Artist Section - Highlights Main Stage --><section id="lineup" class="py-20 md:py-32"> <!-- Removed bg-black --><div class="container mx-auto px-6 lg:px-8">
+                <h2 class="font-display text-4xl sm:text-5xl text-fuchsia-400 mb-16 text-center reveal">
+                    Our Stellar Lineup
+                </h2>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-16">
+                    <!-- Main Stage Headliner --><div class="lg:col-span-2 group relative overflow-hidden rounded-xl shadow-lg main-stage-highlight reveal transition-all duration-300 hover:scale-[1.01]">
+                        <img src="https://picsum.photos/1200/800?random=10" alt="Main Stage Headliner" class="w-full h-96 md:h-[500px] object-cover brightness-75 group-hover:brightness-90 transition-all duration-500 group-hover:scale-105">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-90 group-hover:opacity-100 transition-opacity duration-300"></div>
+                        <div class="absolute bottom-0 left-0 p-6 text-white text-left z-10">
+                            <h3 class="text-4xl sm:text-5xl font-bold font-display mb-2 drop-shadow-lg">AR RAHMAN</h3>
+                            <p class="text-xl sm:text-2xl font-medium text-fuchsia-400 drop-shadow">The Maestro Live</p>
+                            <p class="mt-4 text-gray-300 text-lg">
+                                Experience the unparalleled magic of the Oscar-winning composer, as he takes over our Main Stage for a captivating performance.
+                            </p>
+                            <a href="#" class="btn-ghost mt-6 inline-flex items-center text-lg">
+                                View Details 
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 ml-2 transition-transform group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17.25 8.25L21 12m0 0l-3.75 3.75M21 12H3" /></svg>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Side Artist 1 --><div class="group relative overflow-hidden rounded-xl shadow-lg reveal transition-all duration-300 hover:scale-[1.01]" style="--delay: 0.1s;">
+                        <img src="https://picsum.photos/600/700?random=11" alt="Artist Nucleya" class="w-full h-96 object-cover brightness-75 group-hover:brightness-90 transition-all duration-500 group-hover:scale-105">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-90 group-hover:opacity-100 transition-opacity duration-300"></div>
+                        <div class="absolute bottom-0 left-0 p-6 text-white text-left z-10">
+                            <h3 class="text-3xl font-bold font-display mb-1 drop-shadow-lg">Nucleya</h3>
+                            <p class="text-xl font-medium text-fuchsia-400 drop-shadow">EDM Headliner</p>
+                            <p class="mt-4 text-gray-300 text-sm">
+                                India's Bass King electrifies the EDM Stage.
+                            </p>
+                            <a href="#" class="btn-ghost mt-4 inline-flex items-center text-sm">
+                                Details 
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 ml-1 transition-transform group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17.25 8.25L21 12m0 0l-3.75 3.75M21 12H3" /></svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Swiper Carousel for Other Artists --><div class="swiper mySwiper reveal" style="--delay: 0.3s;">
+                    <div class="swiper-wrapper">
+                        <!-- Artist Slide 1 --><div class="swiper-slide group relative overflow-hidden rounded-xl shadow-lg transition-all duration-300 hover:scale-[1.02] hover:shadow-2xl">
+                            <img src="https://picsum.photos/600/700?random=12" alt="Artist Image" class="w-full h-full object-cover brightness-75 group-hover:brightness-90 transition-all duration-500 group-hover:scale-110">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-90 group-hover:opacity-100 transition-opacity duration-300"></div>
+                            <div class="absolute bottom-0 left-0 p-6 text-white text-left z-10">
+                                <h3 class="text-3xl font-bold font-display mb-1 drop-shadow-lg">Ritviz</h3>
+                                <p class="text-xl font-medium text-fuchsia-400 drop-shadow">Electronic Fusion</p>
+                                <div class="mt-4 text-sm text-gray-300">
+                                    <p>Groove Stage, Dec 12</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Artist Slide 2 --><div class="swiper-slide group relative overflow-hidden rounded-xl shadow-lg transition-all duration-300 hover:scale-[1.02] hover:shadow-2xl">
+                            <img src="https://picsum.photos/600/700?random=13" alt="Artist Image" class="w-full h-full object-cover brightness-75 group-hover:brightness-90 transition-all duration-500 group-hover:scale-110">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-90 group-hover:opacity-100 transition-opacity duration-300"></div>
+                            <div class="absolute bottom-0 left-0 p-6 text-white text-left z-10">
+                                <h3 class="text-3xl font-bold font-display mb-1 drop-shadow-lg">The Local Train</h3>
+                                <p class="text-xl font-medium text-fuchsia-400 drop-shadow">Indie Rock Band</p>
+                                <div class="mt-4 text-sm text-gray-300">
+                                    <p>Main Stage, Dec 11</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Artist Slide 3 --><div class="swiper-slide group relative overflow-hidden rounded-xl shadow-lg transition-all duration-300 hover:scale-[1.02] hover:shadow-2xl">
+                            <img src="https://picsum.photos/600/700?random=14" alt="Artist Image" class="w-full h-full object-cover brightness-75 group-hover:brightness-90 transition-all duration-500 group-hover:scale-110">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-90 group-hover:opacity-100 transition-opacity duration-300"></div>
+                            <div class="absolute bottom-0 left-0 p-6 text-white text-left z-10">
+                                <h3 class="text-3xl font-bold font-display mb-1 drop-shadow-lg">Lost Stories</h3>
+                                <p class="text-xl font-medium text-fuchsia-400 drop-shadow">Progressive House Duo</p>
+                                <div class="mt-4 text-sm text-gray-300">
+                                    <p>EDM Stage, Dec 12</p>
+                                </div>
+                            </div>
+                        </div>
+                         <!-- Artist Slide 4 --><div class="swiper-slide group relative overflow-hidden rounded-xl shadow-lg transition-all duration-300 hover:scale-[1.02] hover:shadow-2xl">
+                            <img src="https://picsum.photos/600/700?random=15" alt="Artist Image" class="w-full h-full object-cover brightness-75 group-hover:brightness-90 transition-all duration-500 group-hover:scale-110">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-90 group-hover:opacity-100 transition-opacity duration-300"></div>
+                            <div class="absolute bottom-0 left-0 p-6 text-white text-left z-10">
+                                <h3 class="text-3xl font-bold font-display mb-1 drop-shadow-lg">KSHMR</h3>
+                                <p class="text-xl font-medium text-fuchsia-400 drop-shadow">Big Room House</p>
+                                <div class="mt-4 text-sm text-gray-300">
+                                    <p>EDM Stage, Dec 11</p>
+                                </div>
+                            </div>
+                        </div>
+                         <!-- Artist Slide 5 --><div class="swiper-slide group relative overflow-hidden rounded-xl shadow-lg transition-all duration-300 hover:scale-[1.02] hover:shadow-2xl">
+                            <img src="https://picsum.photos/600/700?random=16" alt="Artist Image" class="w-full h-full object-cover brightness-75 group-hover:brightness-90 transition-all duration-500 group-hover:scale-110">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-90 group-hover:opacity-100 transition-opacity duration-300"></div>
+                            <div class="absolute bottom-0 left-0 p-6 text-white text-left z-10">
+                                <h3 class="text-3xl font-bold font-display mb-1 drop-shadow-lg">When Chai Met Toast</h3>
+                                <p class="text-xl font-medium text-fuchsia-400 drop-shadow">Indie-Folk Band</p>
+                                <div class="mt-4 text-sm text-gray-300">
+                                    <p>Groove Stage, Dec 11</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Add Pagination --><div class="swiper-pagination mt-10"></div>
+                </div>
+                
+                <div class="text-center mt-16 reveal" style="--delay: 0.4s;">
+                    <a href="#" class="btn-primary">Full Schedule & Stages</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Experience Section - Cards with Icons --><section id="experience" class="py-20 md:py-32 bg-gray-950 text-white">
+            <div class="container mx-auto px-6 lg:px-8 text-center">
+                <h2 class="font-display text-4xl sm:text-5xl text-fuchsia-400 mb-16 reveal">
+                    Unleash Your Night
+                </h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <!-- Feature Card 1 --><div class="bg-gray-800 p-8 rounded-xl shadow-lg reveal transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl hover:shadow-fuchsia-500/20 hover:scale-105" style="--delay: 0s;">
+                        <div class="text-fuchsia-400 mb-4 animate-bounce-subtle">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-16 w-16 mx-auto" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2z" /></svg>
+                        </div>
+                        <h3 class="text-2xl font-bold font-display text-white mb-2">Multiple Stages</h3>
+                        <p class="text-gray-400">Diverse sounds, non-stop music across specially themed stages.</p>
+                    </div>
+                    <!-- Feature Card 2 --><div class="bg-gray-800 p-8 rounded-xl shadow-lg reveal transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl hover:shadow-fuchsia-500/20 hover:scale-105" style="--delay: 0.1s;">
+                         <div class="text-fuchsia-400 mb-4 animate-pulse-subtle">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-16 w-16 mx-auto" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11.29C19 8.04 16.5 5.5 13.25 5.5H10.75C7.5 5.5 5 8.04 5 11.29V17.71C5 20.96 7.5 23.5 10.75 23.5h.5C13.75 23.5 16 20.96 16 17.71V11.29z" /><path stroke-linecap="round" stroke-linejoin="round" d="M11 5.5V1.5m0 22V17.71m4-12.21V1.5m0 22V17.71" /></svg>
+                        </div>
+                        <h3 class="text-2xl font-bold font-display text-white mb-2">Headphone Party</h3>
+                        <p class="text-gray-400">Choose your vibe, dance your night away in our silent disco.</p>
+                    </div>
+                    <!-- Feature Card 3 --><div class="bg-gray-800 p-8 rounded-xl shadow-lg reveal transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl hover:shadow-fuchsia-500/20 hover:scale-105" style="--delay: 0.2s;">
+                         <div class="text-fuchsia-400 mb-4 animate-spin-slow">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-16 w-16 mx-auto" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M21 15.5c0 2.485-4.03 4.5-9 4.5s-9-2.015-9-4.5S2.686 11 12 11s9 2.015 9 4.5zm-9 4.5c4.97 0 9-2.015 9-4.5" /><path stroke-linecap="round" stroke-linejoin="round" d="M12 11V6.5m0 4.5c-4.97 0-9-2.015-9-4.5S7.03 2 12 2s9 2.015 9 4.5-4.03 4.5-9 4.5z" /></svg>
+                        </div>
+                        <h3 class="text-2xl font-bold font-display text-white mb-2">Premium Bars</h3>
+                        <p class="text-gray-400">Enjoy signature cocktails and premium spirits at every turn.</p>
+                    </div>
+                    <!-- Feature Card 4 --><div class="bg-gray-800 p-8 rounded-xl shadow-lg reveal transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl hover:shadow-fuchsia-500/20 hover:scale-105" style="--delay: 0.3s;">
+                         <div class="text-fuchsia-400 mb-4 animate-jiggle-subtle">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-16 w-16 mx-auto" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5.5V1.5m0 4v8.5m0 0c-1.381 0-2.5 1.119-2.5 2.5s1.119 2.5 2.5 2.5 2.5-1.119 2.5-2.5-1.119-2.5-2.5-2.5zM12 1.5c-1.381 0-2.5 1.119-2.5 2.5s1.119 2.5 2.5 2.5 2.5-1.119 2.5-2.5S13.381 1.5 12 1.5z" /><path stroke-linecap="round" stroke-linejoin="round" d="M11 5.5H3m8 0h8" /><path stroke-linecap="round" stroke-linejoin="round" d="M3.5 14H2.5c-1.105 0-2 .895-2 2v2c0 1.105.895 2 2 2h1c1.105 0 2-.895 2-2v-2c0-1.105-.895-2-2-2z" /><path stroke-linecap="round" stroke-linejoin="round" d="M20.5 14h-1c-1.105 0-2 .895-2 2v2c0 1.105.895 2 2 2h1c1.105 0 2-.895 2-2v-2c0-1.105-.895-2-2-2z" /></svg>
+                        </div>
+                        <h3 class="text-2xl font-bold font-display text-white mb-2">VIP Access</h3>
+                        <p class="text-gray-400">Elevate your experience with exclusive lounges and express entry.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Venue Section - Modernized --><section id="venue" class="py-20 md:py-32"> <!-- Removed bg-black --><div class="container mx-auto px-6 lg:px-8">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+                    <div class="reveal">
+                        <h2 class="font-display text-4xl sm:text-5xl text-fuchsia-400 mb-6 leading-tight">
+                            Your Ultimate Party Destination
+                        </h2>
+                        <h3 class="text-2xl font-bold text-white mb-4">Janeshwar Park, Lucknow</h3>
+                        <p class="text-lg text-gray-300 mb-8">
+                            A sprawling urban oasis transformed into an electrifying nightlife hub. Janeshwar Park provides the perfect backdrop for a festival that blends natural beauty with cutting-edge sound and light.
+                        </p>
+                        <a href="https://maps.google.com/?q=Janeshwar+Mishra+Park+Lucknow" target="_blank" rel="noopener noreferrer" class="btn-secondary">
+                            Find Your Way
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 ml-2 transition-transform group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17.25 8.25L21 12m0 0l-3.75 3.75M21 12H3" /></svg>
+                        </a>
+                    </div>
+                    <div class="reveal" style="--delay: 0.2s;">
+                        <a href="https://maps.google.com/?q=Janeshwar+Mishra+Park+Lucknow" target="_blank" rel="noopener noreferrer" class="block rounded-xl shadow-lg overflow-hidden group relative">
+                            <img src="https://picsum.photos/600/450?random=9" alt="Map of Janeshwar Park" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300 filter brightness-75">
+                            <div class="absolute inset-0 flex items-center justify-center bg-black/40 group-hover:bg-black/20 transition-all duration-300">
+                                <span class="text-white text-2xl font-bold opacity-0 group-hover:opacity-100 transition-opacity duration-300">View Map</span>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section - Tickets & Community --><section id="community" class="py-24 bg-gradient-to-r from-purple-800 to-fuchsia-700 text-white">
+            <div class="container mx-auto px-6 lg:px-8 text-center">
+                <h2 class="font-display text-4xl sm:text-5xl mb-6 reveal">
+                    Secure Your Spot!
+                </h2>
+                <p class="text-xl text-fuchsia-100 mb-10 max-w-2xl mx-auto reveal" style="--delay: 0.1s;">
+                    Tickets are selling fast. Don't miss out on Lucknow's most anticipated music festival!
+                </p>
+                <div class="space-y-4 sm:space-y-0 sm:space-x-6 reveal" style="--delay: 0.2s;">
+                    <a href="#" class="btn-primary">Buy Tickets Now</a>
+                    <a href="#" class="btn-secondary">RSVP & Share</a>
+                </div>
+
+                <p class="text-xl text-fuchsia-100 mt-16 mb-6 max-w-2xl mx-auto reveal" style="--delay: 0.3s;">
+                    Stay connected for exclusive updates & artist reveals!
+                </p>
+                <form class="flex flex-col md:flex-row justify-center items-center gap-4 max-w-xl mx-auto reveal" style="--delay: 0.4s;">
+                    <label for="email" class="sr-only">Email address</label>
+                    <input type="email" id="email-footer" name="email" placeholder="Enter your email" required
+                           class="w-full md:w-auto flex-grow px-6 py-4 rounded-full text-gray-900 placeholder-gray-500 focus:outline-none focus:ring-4 focus:ring-fuchsia-300 transition-all bg-white/90 border border-transparent focus:border-fuchsia-500"
+                    >
+                    <button type="submit" class="w-full md:w-auto btn bg-white text-fuchsia-600 shadow-lg hover:bg-gray-100 active:scale-95">
+                        Subscribe
+                    </button>
+                </form>
+
+                <div class="flex justify-center space-x-8 mt-12 reveal" style="--delay: 0.5s;">
+                    <a href="#" class="text-fuchsia-100 hover:text-white transition-transform hover:scale-110" aria-label="Follow us on Instagram">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.07 1.646.07 4.85s-.012 3.584-.07 4.85c-.148 3.227-1.669 4.771-4.919 4.919-1.266.058-1.646.07-4.85.07s-3.584-.012-4.85-.07c-3.227-.148-4.771-1.669-4.919-4.919-.058-1.265-.07-1.646-.07-4.85s.012-3.584.07-4.85C2.44 3.93 3.961 2.408 7.15 2.231c1.266-.058 1.646-.07 4.85-.07zm0 2.16c-3.14 0-3.483.012-4.698.068-2.61.12-3.794 1.3-3.912 3.912-.056 1.215-.068 1.557-.068 4.698s.012 3.483.068 4.698c.118 2.612 1.302 3.794 3.912 3.912 1.215.056 1.557.068 4.698.068s3.483-.012 4.698-.068c2.61-.12 3.794-1.3 3.912-3.912.056-1.215.068-1.557.068-4.698s-.012-3.483-.068-4.698c-.118-2.612-1.302-3.794-3.912-3.912-1.215-.056-1.557-.068-4.698-.068zM12 8.118c-2.136 0-3.882 1.746-3.882 3.882s1.746 3.882 3.882 3.882 3.882-1.746 3.882-3.882S14.136 8.118 12 8.118zm0 6.06c-1.2 0-2.178-.978-2.178-2.178s.978-2.178 2.178-2.178 2.178.978 2.178 2.178-.978 2.178-2.178 2.178zm6.09-7.25c-.53 0-.96.43-.96.96s.43.96.96.96.96-.43.96-.96-.43-.96-.96-.96z"/></svg>
+                    </a>
+                    <a href="#" class="text-fuchsia-100 hover:text-white transition-transform hover:scale-110" aria-label="Follow us on Twitter">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="currentColor" viewBox="0 0 24 24"><path d="M23.954 4.569c-.885.389-1.83.654-2.825.775 1.014-.611 1.794-1.574 2.163-2.723-.951.555-2.005.959-3.127 1.184-.896-.959-2.173-1.559-3.591-1.559-2.717 0-4.92 2.203-4.92 4.917 0 .39.045.765.127 1.124C7.691 8.094 4.066 6.13 1.64 3.161c-.422.724-.666 1.561-.666 2.475 0 1.71.87 3.213 2.188 4.096-.807-.026-1.566-.248-2.228-.616v.061c0 2.385 1.693 4.374 3.946 4.827-.413.111-.849.171-1.296.171-.314 0-.615-.03-.916-.086.631 1.953 2.445 3.377 4.604 3.417-1.68 1.319-3.809 2.105-6.102 2.105-.398 0-.79-.023-1.175-.068 2.189 1.394 4.768 2.209 7.557 2.209 9.054 0 13.999-7.496 13.999-13.986 0-.209 0-.42-.015-.63.961-.689 1.799-1.56 2.46-2.548l-.047-.02z"/></svg>
+                    </a>
+                    <a href="#" class="text-fuchsia-100 hover:text-white transition-transform hover:scale-110" aria-label="Follow us on Facebook">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="currentColor" viewBox="0 0 24 24"><path d="M22.675 0H1.325C.593 0 0 .593 0 1.325v21.351C0 23.407.593 24 1.325 24H12.82v-9.294H9.692v-3.622h3.128V8.413c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12V24h6.116c.732 0 1.325-.593 1.325-1.325V1.325C24 .593 23.407 0 22.675 0z"/></svg>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer --><footer class="py-16 bg-black text-gray-400">
+        <div class="container mx-auto px-6 lg:px-8 text-center">
+            <nav class="flex justify-center flex-wrap gap-x-6 gap-y-2 mb-8">
+                <a href="#" class="font-medium hover:text-fuchsia-400 transition-colors">About</a>
+                <a href="#" class="font-medium hover:text-fuchsia-400 transition-colors">Contact</a>
+                <a href="#" class="font-medium hover:text-fuchsia-400 transition-colors">FAQ</a>
+                <a href="#" class="font-medium hover:text-fuchsia-400 transition-colors">Terms</a>
+                <a href="#" class="font-medium hover:text-fuchsia-400 transition-colors">Privacy</a>
+            </nav>
+            <p>
+                &copy; 2025 Buzz Club. All Rights Reserved.
+            </p>
+            <p class="text-sm mt-2">
+                Igniting Lucknow's Nightlife.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Swiper JS --><script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+    <!-- JavaScript --><script>
+        document.addEventListener('DOMContentLoaded', function() {
+            
+            // --- Mobile Menu Toggle ---
+            const menuButton = document.getElementById('menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const iconOpen = document.getElementById('icon-open');
+            const iconClose = document.getElementById('icon-close');
+
+            if (menuButton) {
+                menuButton.addEventListener('click', () => {
+                    const isExpanded = menuButton.getAttribute('aria-expanded') === 'true';
+                    menuButton.setAttribute('aria-expanded', !isExpanded);
+                    mobileMenu.classList.toggle('hidden');
+                    iconOpen.classList.toggle('hidden');
+                    iconClose.classList.toggle('hidden');
+                });
+
+                // Close menu when a link is clicked
+                mobileMenu.addEventListener('click', (e) => {
+                    if (e.target.tagName === 'A') {
+                        menuButton.setAttribute('aria-expanded', 'false');
+                        mobileMenu.classList.add('hidden');
+                        iconOpen.classList.remove('hidden');
+                        iconClose.classList.add('hidden');
+                    }
+                });
+            }
+
+            // --- Sticky Header Shadow ---
+            const header = document.getElementById('header');
+            if (header) {
+                window.addEventListener('scroll', () => {
+                    if (window.scrollY > 50) { // Adjust scroll threshold for shadow
+                        header.classList.add('shadow-xl', 'shadow-fuchsia-500/10');
+                    } else {
+                        header.classList.remove('shadow-xl', 'shadow-fuchsia-500/10');
+                    }
+                });
+            }
+
+            // --- Scroll-reveal Animations ---
+            const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const revealElements = document.querySelectorAll('.reveal');
+
+            if (!prefersReducedMotion) {
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            const delay = entry.target.style.getPropertyValue('--delay');
+                            setTimeout(() => {
+                                entry.target.classList.add('is-visible');
+                            }, (parseFloat(delay) || 0) * 1000);
+                            
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                }, {
+                    threshold: 0.1 // Trigger when 10% of the element is visible
+                });
+
+                revealElements.forEach(el => {
+                    observer.observe(el);
+                });
+            } else {
+                // If user prefers reduced motion, just show all elements
+                revealElements.forEach(el => {
+                    el.classList.add('is-visible');
+                });
+                 document.querySelector('.hero-bg-video').style.display = 'none';
+                 document.querySelector('.hero-static-bg').style.display = 'block';
+            }
+
+            // --- Hero Text Animation Splitter ---
+            function splitTextForAnimation(selector) {
+                document.querySelectorAll(selector).forEach(element => {
+                    const text = element.textContent;
+                    element.innerHTML = ''; // Clear original text
+                    text.split('').forEach((char, index) => {
+                        const span = document.createElement('span');
+                        span.textContent = char;
+                        span.style.setProperty('--char-index', index);
+                        element.appendChild(span);
+                    });
+                });
+            }
+
+            if (!prefersReducedMotion) {
+                splitTextForAnimation('.animated-heading.h1');
+                splitTextForAnimation('.animated-heading.h2');
+            }
+
+
+            // --- Swiper Carousel Initialization ---
+            if (!prefersReducedMotion) {
+                new Swiper(".mySwiper", {
+                    slidesPerView: 1,
+                    spaceBetween: 20,
+                    loop: true,
+                    autoplay: {
+                        delay: 4000, // Slightly longer delay for the club vibe
+                        disableOnInteraction: false,
+                    },
+                    pagination: {
+                        el: ".swiper-pagination",
+                        clickable: true,
+                    },
+                    breakpoints: {
+                        640: {
+                            slidesPerView: 2,
+                            spaceBetween: 30,
+                        },
+                        1024: {
+                            slidesPerView: 3,
+                            spaceBetween: 40,
+                        },
+                    },
+                    effect: 'coverflow', // Adds a nice 3D effect
+                    coverflowEffect: {
+                        rotate: 30, /* Reduced rotation for a slicker look */
+                        stretch: 0,
+                        depth: 80, /* Reduced depth */
+                        modifier: 1,
+                        slideShadows: true,
+                    },
+                });
+            }
+        });
+    </script>
+
+</body>
+</html>
+
